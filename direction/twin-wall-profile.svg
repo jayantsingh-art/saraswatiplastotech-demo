@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" color="#edf2f5" viewBox="0 0 350 175" role="img" aria-label="Illustrative ten millimetre twin-wall sheet" fill="none" stroke="currentColor" stroke-linejoin="round">
+    <style>
+.el-top {fill:#ccd7e3;fill-opacity:.1}
+.el-side {fill:#ccd7e3;fill-opacity:.2}
+.el-ribs {stroke-width:.8;opacity:.72}
+.el-sheen {opacity:.1}
+.el-face {stroke:white;stroke-width:1.6}
+.el-inner {opacity:.5;stroke-width:.7}
+text {font-family:Arial,sans-serif}
+</style><path class="el-top" d="M38 80 134 22 314 67 218 125Z"/>
+    <path class="el-side" d="M218 125 314 67V89L218 147Z"/>
+    <path class="el-ribs" d="M58 85l96-58M78 90l96-58M98 95l96-58M118 100l96-58M138 105l96-58M158 110l96-58M178 115l96-58M198 120l96-58"/>
+    <path class="el-sheen" stroke-width="5" d="M50 83l96-58M130 103l96-58M170 113l96-58"/>
+    <g transform="matrix(1 .25 0 1 38 80)">
+      <rect class="el-face" width="180" height="22"/>
+      <path class="el-face" d="M20 0v22M40 0v22M60 0v22M80 0v22M100 0v22M120 0v22M140 0v22M160 0v22"/>
+      <path class="el-inner" d="M1 20 16 10M21 20 36 10M41 20 56 10M61 20 76 10M81 20 96 10M101 20 116 10M121 20 136 10M141 20 156 10M161 20 176 10"/>
+    </g>
+    <path stroke-width=".7" d="M220 125.5l25 6.25M220 147.5l25 6.25M240 130.5v22"/>
+    <path stroke="none" fill="currentColor" d="M240 130.5l-2.5 5h5ZM240 152.5l-2.5-5h5Z"/>
+    <text x="249" y="146" stroke="none" fill="currentColor" font-size="12">10 mm</text>
+  </svg>

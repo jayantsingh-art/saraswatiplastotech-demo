@@ -1,0 +1,19 @@
+.pitch-dialog {
+  width: min(92vw, 680px);
+  max-height: 85vh;
+  border: 1px solid var(--silver);
+  border-radius: 20px;
+  padding: clamp(20px, 4vw, 36px);
+  color: var(--ink);
+  background: white;
+}
+.pitch-dialog::backdrop { background: #101c2dbf; }
+body:has(.pitch-dialog[open]) { overflow: hidden; }
+.dialog-bar { display: flex; align-items: start; gap: 20px; justify-content: space-between; }
+.dialog-bar h2 { font-size: clamp(32px, 5vw, 48px); }
+.dialog-bar button { background: var(--mist); border: 0; border-radius: 50%; width: 44px; height: 44px; flex: none; font-size: 24px; }
+.pitch-dialog p { color: var(--quiet); margin-top: 20px; }
+.download-list { margin-top: 24px; }
+.download-list a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid var(--silver); font-weight: 600; }
+.download-list a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.download-list span { flex: none; font-size: 13px; }
