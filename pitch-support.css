@@ -17,3 +17,6 @@ body:has(.pitch-dialog[open]) { overflow: hidden; }
 .download-list a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid var(--silver); font-weight: 600; }
 .download-list a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .download-list span { flex: none; font-size: 13px; }
+.download-list a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color 300ms ease; }
+.download-list a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+@media (prefers-reduced-motion: reduce) { .download-list a { transition: none; } }

@@ -139,3 +139,27 @@ footer { justify-content: space-between; gap: 12px; padding: 24px 0; border-top:
   .spec-layout, .type-grid, .product-spread, .page-plan { grid-template-columns: minmax(0,1fr); }
   .card-stage, .specimen { min-width: 0; }
 }
+/* Shared interaction language: small movements, quick settling, no layout shifts. */
+.specimen { transition: box-shadow 300ms ease, border-color 300ms ease; }
+.specimen:focus-within { border-color: #a7b0bb; box-shadow: 0 12px 28px #101c2d16; }
+.segments { position: relative; isolation: isolate; }
+.segments::before { content: ''; position: absolute; z-index: -1; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 100px; background: white; box-shadow: 0 1px 5px #101c2d22; transition: transform 300ms cubic-bezier(.2,.7,.3,1); }
+.specimen[data-view="drawing"] .segments::before { transform: translateX(100%); }
+.segments button[aria-pressed="true"] { background: transparent; box-shadow: none; }
+@media (hover: hover) and (pointer: fine) {
+  .specimen:hover { border-color: #a7b0bb; box-shadow: 0 12px 28px #101c2d16; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .specimen, .segments::before { transition: none; }
+}
+/* Hover timing and text-only underline fades. */
+.pill, .segments button { transition: background-color 300ms ease, color 300ms ease; }
+.pill:focus-visible { background: #26384d; }
+.pill, .textlink, .textlink:hover { text-decoration: none; }
+.pill .control-label, .textlink .control-label { font: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color 300ms ease; }
+:is(.pill, .textlink):is(:hover, :focus-visible) .control-label { text-decoration-color: currentColor; }
+nav a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: color 300ms ease, text-decoration-color 300ms ease; }
+nav a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+@media (prefers-reduced-motion: reduce) {
+  .pill, .segments button, .pill .control-label, .textlink .control-label, nav a { transition: none; }
+}

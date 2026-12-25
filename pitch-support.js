@@ -10,11 +10,9 @@ for (const link of document.querySelectorAll('[data-enquiry-product]')) {
 
 for (const link of document.querySelectorAll('[data-show-dealers]')) {
   link.addEventListener('click', () => {
-    const locations = document.querySelectorAll('.location')
-    for (const location of locations) location.hidden = false
     document.querySelector('#dealer-query').value = ''
-    document.querySelector('#dealer-status').textContent = locations.length + ' listed locations'
-    document.querySelector('#clear-query').hidden = false
+    document.querySelector('#dealer-state').value = ''
+    document.querySelector('#dealer-query').dispatchEvent(new Event('input', { bubbles: true }))
     document.querySelector('#dealer-query').focus({ preventScroll: true })
   })
 }

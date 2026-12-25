@@ -10,7 +10,7 @@ function updateBackToTop() {
 window.addEventListener('scroll', updateBackToTop, { passive: true })
 backToTop.addEventListener('click', () => {
   document.querySelector('.mast .brand').focus({ preventScroll: true })
-  window.scrollTo({ top: 0, behavior: 'instant' })
+  window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
   updateBackToTop()
 })
 updateBackToTop()
@@ -51,12 +51,14 @@ document.addEventListener('keydown', event => {
 
 const families = Array.from(document.querySelectorAll('.family'))
 function selectFamily(selected) {
+  if (selected.getAttribute('aria-selected') === 'true') return
   for (const family of families) {
     const active = family === selected
     family.setAttribute('aria-selected', String(active))
     family.tabIndex = active ? 0 : -1
     document.getElementById(family.getAttribute('aria-controls')).hidden = !active
   }
+  animateProductSwitch(document.getElementById(selected.getAttribute('aria-controls')).querySelector('.plate'))
 }
 
 families.forEach((family, index) => {
@@ -76,6 +78,7 @@ families.forEach((family, index) => {
 })
 
 const dealerQuery = document.querySelector('#dealer-query')
+const dealerState = document.querySelector('#dealer-state')
 const dealerStatus = document.querySelector('#dealer-status')
 const clearQuery = document.querySelector('#clear-query')
 const locations = Array.from(document.querySelectorAll('.location'))
@@ -84,18 +87,21 @@ function filterLocations() {
   const query = dealerQuery.value.trim().toLocaleLowerCase('en-IN')
   let matches = 0
   for (const location of locations) {
-    const visible = query.length > 0 && location.textContent.toLocaleLowerCase('en-IN').includes(query)
+    const visible = (!dealerState.value || location.dataset.state === dealerState.value) && location.textContent.toLocaleLowerCase('en-IN').includes(query)
     location.hidden = !visible
     if (visible) matches++
   }
-  clearQuery.hidden = !query
-  if (!query) dealerStatus.textContent = 'Search ' + locations.length + ' listed locations across India.'
+  clearQuery.hidden = !query && !dealerState.value
+  document.querySelector('.dealer-empty').hidden = matches > 0
+  if (!query && !dealerState.value) dealerStatus.textContent = locations.length + ' listed locations'
   else if (matches) dealerStatus.textContent = matches + (matches === 1 ? ' matching location' : ' matching locations')
   else dealerStatus.textContent = 'No matching location. Try a neighbouring city or contact sales below.'
 }
 dealerQuery.addEventListener('input', filterLocations)
+dealerState.addEventListener('change', filterLocations)
 clearQuery.addEventListener('click', () => {
   dealerQuery.value = ''
+  dealerState.value = ''
   filterLocations()
   dealerQuery.focus()
 })
@@ -115,3 +121,26 @@ enquiry.addEventListener('submit', event => {
   draft.hidden = false
   document.querySelector('#draft-email').focus()
 })
+
+// Animate figures once when the section enters view. Final values remain in HTML.
+const counters = [...document.querySelectorAll('[data-count]')]
+let counterFrame
+function finishCounters() {
+  cancelAnimationFrame(counterFrame)
+  for (const counter of counters) counter.textContent = Number(counter.dataset.count).toLocaleString('en-IN')
+}
+const counterObserver = new IntersectionObserver(entries => {
+  if (!entries.some(entry => entry.isIntersecting)) return
+  counterObserver.disconnect()
+  if (reducedMotion.matches) return finishCounters()
+  const start = performance.now()
+  function tick(now) {
+    const progress = Math.min((now - start) / 1400, 1)
+    const eased = 1 - Math.pow(1 - progress, 3)
+    for (const counter of counters) counter.textContent = Math.round(Number(counter.dataset.count) * eased).toLocaleString('en-IN')
+    if (progress < 1) counterFrame = requestAnimationFrame(tick)
+  }
+  counterFrame = requestAnimationFrame(tick)
+}, { threshold: 0.35 })
+counterObserver.observe(document.querySelector('.figures'))
+reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) finishCounters() })
