@@ -343,6 +343,7 @@ select {
   border: 1px solid var(--silver);
   border-radius: 14px;
   background: white;
+  overflow: hidden;
 }
 .faq-list summary {
   display: flex;
@@ -531,7 +532,9 @@ select {
   background: var(--ink);
   color: white;
   box-shadow: 0 6px 18px #101c2d24;
-  font: 24px/1 Arial, sans-serif;
+  font:
+    24px/1 Arial,
+    sans-serif;
 }
 .back-to-top:hover {
   background: #26384d;
@@ -698,67 +701,332 @@ select {
   }
 }
 /* Project gallery and dealer finder use the approved monochrome system. */
-.figures b[data-count] { font: inherit; font-variant-numeric: tabular-nums; }
-.projects-section { border-top: 1px solid var(--silver); background: var(--mist); }
-.projects-note { color: var(--quiet); font-size: 15px; }
-.projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
-.project-card { min-width: 0; }
-.project-card > a { display: block; border-radius: 20px; }
-.project-image { position: relative; overflow: hidden; border-radius: 20px; aspect-ratio: 1.12; background: var(--ink); }
-.project-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease; }
-.project-arrow { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: white; color: var(--ink); font-size: 25px; transition: background 300ms ease, color 300ms ease, transform 300ms ease; }
-.project-card a:is(:hover, :focus-visible) img { transform: scale(1.045); }
-.project-card a:is(:hover, :focus-visible) .project-arrow { background: var(--ink); color: white; transform: rotate(45deg); }
-.project-meta { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin: 20px 0 8px; color: var(--quiet); font-size: 12px; }
-.project-card h3 { font-size: clamp(27px, 2.5vw, 38px); line-height: 1.1; }
-.project-card > a > p { margin-top: 10px; font-size: 13px; color: var(--quiet); }
-.dealer-layout { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.4fr); gap: 40px; align-items: stretch; }
-.dealer-filters { padding: clamp(24px, 3vw, 46px); border-radius: 20px; background: var(--ink); color: white; }
-.dealer-filters h2 { font-size: clamp(44px, 4.4vw, 68px); }
-.dealer-filters > p:not(.kicker) { color: #d5dbe1; margin: 18px 0 28px; font-size: 15px; }
-.dealer-filters label { display: block; margin-top: 18px; font-size: 13px; font-weight: 600; }
-.dealer-filters select { display: block; width: 100%; margin-top: 8px; min-height: 48px; padding: 12px; border-radius: 8px; border: 1px solid var(--silver); background: white; color: var(--ink); font-size: 14px; }
-.dealer-filters .searchbox { color: var(--ink); font-size: 14px; }
-.dealer-filters #clear-query { background: transparent; color: white; border: 0; padding: 5px 0; text-decoration: underline; text-underline-offset: 4px; font-size: 13px; }
-.dealer-help { margin-top: 30px; padding-top: 22px; border-top: 1px solid #ffffff38; font-size: 13px; }
-.dealer-help .textlink { margin-top: 6px; font-size: 14px; }
-.dealer-results { min-width: 0; }
-.dealer-results-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 0 20px; border-bottom: 1px solid var(--silver); }
-.dealer-results-heading h3 { font-size: 30px; }
-.dealer-results-heading .hint { font-size: 12px; text-align: right; }
-.dealer-results .locations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-height: 540px; overflow-y: auto; padding: 4px 10px 4px 4px; margin: 16px -4px 0; scrollbar-width: thin; scrollbar-color: #a2abb4 var(--mist); }
-.dealer-results .location { border: 1px solid var(--silver); border-radius: 14px; padding: 20px; background: white; }
-.dealer-state-tag { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--quiet); margin-bottom: 12px; }
-.dealer-results .location p { font-size: 12px; line-height: 1.65; margin: 10px 0; }
-.dealer-results .location a { font-size: 12px; }
-.dealer-empty { padding: 40px 10px; }
-.dealer-empty p { color: var(--quiet); margin: 12px 0; }
-@media (max-width: 1000px) { .dealer-layout { gap: 24px; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); } .dealer-results .locations { grid-template-columns: minmax(0, 1fr); } .projects-grid { gap: 18px; } }
-@media (max-width: 720px) { .projects-grid, .dealer-layout { grid-template-columns: minmax(0, 1fr); gap: 30px; } .project-image { aspect-ratio: 1.35; } .project-meta { margin-top: 14px; } .projects-note { margin-top: 10px; } .dealer-results .locations { max-height: 480px; } .dealer-results-heading h3 { font-size: 27px; } }
-@media (prefers-reduced-motion: reduce) { .project-image img, .project-arrow { transition: none; } .project-card a:is(:hover, :focus-visible) img, .project-card a:is(:hover, :focus-visible) .project-arrow { transform: none; } }
+.figures b[data-count] {
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.projects-section {
+  border-top: 1px solid var(--silver);
+  background: var(--mist);
+}
+.projects-section .section-header {
+  align-items: center;
+  flex-wrap: nowrap;
+}
+.projects-section .textlink {
+  flex: none;
+}
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+.project-card {
+  min-width: 0;
+}
+.project-card > a {
+  display: block;
+  border-radius: 20px;
+}
+.project-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  aspect-ratio: 1.12;
+  background: var(--ink);
+}
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+.project-arrow {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: white;
+  color: var(--ink);
+  font-size: 25px;
+  transition:
+    background 300ms ease,
+    color 300ms ease,
+    transform 300ms ease;
+}
+.project-card a:is(:hover, :focus-visible) img {
+  transform: scale(1.045);
+}
+.project-card a:is(:hover, :focus-visible) .project-arrow {
+  background: var(--ink);
+  color: white;
+  transform: rotate(45deg);
+}
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  margin: 20px 0 8px;
+  color: var(--quiet);
+  font-size: 12px;
+}
+.project-card h3 {
+  font-size: clamp(27px, 2.5vw, 38px);
+  line-height: 1.1;
+}
+.project-card > a > p {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.dealer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.4fr);
+  gap: 40px;
+  align-items: stretch;
+}
+.dealer-filters {
+  padding: clamp(24px, 3vw, 46px);
+  border-radius: 20px;
+  background: var(--ink);
+  color: white;
+}
+.dealer-filters h2 {
+  font-size: clamp(44px, 4.4vw, 68px);
+}
+.dealer-filters > p:not(.kicker) {
+  color: #d5dbe1;
+  margin: 18px 0 28px;
+  font-size: 15px;
+}
+.dealer-filters label {
+  display: block;
+  margin-top: 18px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.dealer-filters select {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  min-height: 48px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--silver);
+  background: white;
+  color: var(--ink);
+  font-size: 14px;
+}
+.dealer-filters .searchbox {
+  color: var(--ink);
+  font-size: 14px;
+}
+.dealer-filters #clear-query {
+  background: transparent;
+  color: white;
+  border: 0;
+  padding: 5px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 13px;
+}
+.dealer-help {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid #ffffff38;
+  font-size: 13px;
+}
+.dealer-help .textlink {
+  margin-top: 6px;
+  font-size: 14px;
+}
+.dealer-results {
+  min-width: 0;
+}
+.dealer-results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 0 0 20px;
+  border-bottom: 1px solid var(--silver);
+}
+.dealer-results-heading h3 {
+  font-size: 30px;
+}
+.dealer-results-heading .hint {
+  font-size: 12px;
+  text-align: right;
+}
+.dealer-results .locations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-height: 540px;
+  overflow-y: auto;
+  padding: 4px 10px 4px 4px;
+  margin: 16px -4px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #a2abb4 var(--mist);
+}
+.dealer-results .location {
+  border: 1px solid var(--silver);
+  border-radius: 14px;
+  padding: 20px;
+  background: white;
+}
+.dealer-state-tag {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--quiet);
+  margin-bottom: 12px;
+}
+.dealer-results .location p {
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 10px 0;
+}
+.dealer-results .location a {
+  font-size: 12px;
+}
+.dealer-empty {
+  padding: 40px 10px;
+}
+.dealer-empty p {
+  color: var(--quiet);
+  margin: 12px 0;
+}
+@media (max-width: 1000px) {
+  .dealer-layout {
+    gap: 24px;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+  .dealer-results .locations {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .projects-grid {
+    gap: 18px;
+  }
+}
+@media (max-width: 720px) {
+  .projects-grid,
+  .dealer-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .project-image {
+    aspect-ratio: 1.35;
+  }
+  .project-meta {
+    margin-top: 14px;
+  }
+  .dealer-results .locations {
+    max-height: 480px;
+  }
+  .dealer-results-heading h3 {
+    font-size: 27px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-image img,
+  .project-arrow {
+    transition: none;
+  }
+  .project-card a:is(:hover, :focus-visible) img,
+  .project-card a:is(:hover, :focus-visible) .project-arrow {
+    transform: none;
+  }
+}
 /* Subtle feedback for homepage controls and cards. */
-.project-card > a { transition: transform 300ms ease; }
-:is(.location, .faq-contact, .faq-list details) { transition: border-color 300ms ease, box-shadow 300ms ease, background-color 300ms ease; }
-.faq-list summary, .industry-list summary { transition: background-color 300ms ease; border-radius: inherit; }
-:is(.location, .faq-contact, .faq-list details):focus-within { border-color: #a7b0bb; box-shadow: 0 5px 16px #101c2d0b; }
-.project-card > a:focus-visible { transform: translateY(-3px); }
+.project-card > a {
+  transition: transform 300ms ease;
+}
+:is(.location, .faq-contact, .faq-list details) {
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    background-color 300ms ease;
+}
+.faq-list summary,
+.industry-list summary {
+  transition: background-color 300ms ease;
+  border-radius: inherit;
+}
+:is(.location, .faq-contact, .faq-list details):focus-within {
+  border-color: #a7b0bb;
+  box-shadow: 0 5px 16px #101c2d0b;
+}
+.project-card > a:focus-visible {
+  transform: translateY(-3px);
+}
 @media (hover: hover) and (pointer: fine) {
-  .project-card > a:hover { transform: translateY(-3px); }
-  :is(.location, .faq-contact, .faq-list details):hover { border-color: #a7b0bb; box-shadow: 0 5px 16px #101c2d0b; }
-  .faq-list summary:hover { background-color: #f8f9fa; }
-  .industry-list summary:hover { background-color: #ffffff08; }
+  .project-card > a:hover {
+    transform: translateY(-3px);
+  }
+  :is(.location, .faq-contact, .faq-list details):hover {
+    border-color: #a7b0bb;
+    box-shadow: 0 5px 16px #101c2d0b;
+  }
+  .faq-list summary:hover {
+    background-color: #f8f9fa;
+  }
+  .industry-list summary:hover {
+    background-color: #ffffff08;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .family, .project-card > a, .location, .faq-contact, .faq-list details, .faq-list summary, .industry-list summary { transition: none; }
-  .project-card > a:is(:hover, :focus-visible) { transform: none; }
+  .family,
+  .project-card > a,
+  .location,
+  .faq-contact,
+  .faq-list details,
+  .faq-list summary,
+  .industry-list summary {
+    transition: none;
+  }
+  .project-card > a:is(:hover, :focus-visible) {
+    transform: none;
+  }
 }
-.family, .back-to-top { transition: background-color 300ms ease, color 300ms ease; }
-.footer-grid a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color 300ms ease; }
-.footer-grid a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
-.faq-question { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color 300ms ease; }
-.faq-list summary:is(:hover, :focus-visible) .faq-question, .faq-list details[open] .faq-question { text-decoration-color: currentColor; }
+.family,
+.back-to-top {
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+.footer-grid a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 300ms ease;
+}
+.footer-grid a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+.faq-question {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 300ms ease;
+}
+.faq-list summary:is(:hover, :focus-visible) .faq-question,
+.faq-list details[open] .faq-question {
+  text-decoration-color: currentColor;
+}
 @media (prefers-reduced-motion: reduce) {
-  .family, .back-to-top, .footer-grid a, .faq-question { transition: none; }
+  .family,
+  .back-to-top,
+  .footer-grid a,
+  .faq-question {
+    transition: none;
+  }
 }
 .features-section {
   background: var(--mist);
@@ -779,17 +1047,23 @@ select {
   background: white;
   border: 1px solid var(--silver);
   border-radius: 20px;
-  transition: border-color 300ms ease, box-shadow 300ms ease;
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease;
 }
 .feature-value {
   margin-bottom: 22px;
-  font: 600 clamp(46px, 4.7vw, 72px)/1 "Barlow Condensed", sans-serif;
-  letter-spacing: -.025em;
+  font:
+    600 clamp(46px, 4.7vw, 72px)/1 "Barlow Condensed",
+    sans-serif;
+  letter-spacing: -0.025em;
 }
 .feature-value span {
   white-space: nowrap;
-  font: 500 clamp(16px, 1.5vw, 22px)/1.3 "DM Sans", sans-serif;
-  letter-spacing: -.02em;
+  font:
+    500 clamp(16px, 1.5vw, 22px)/1.3 "DM Sans",
+    sans-serif;
+  letter-spacing: -0.02em;
 }
 .feature-card h3 {
   font-size: clamp(26px, 2.4vw, 34px);
@@ -856,5 +1130,28 @@ select {
 @media (prefers-reduced-motion: reduce) {
   .feature-card {
     transition: none;
+  }
+}
+
+/* Keep native details behaviour while animating the panel's intrinsic height. */
+@supports selector(details::details-content) {
+  :is(.faq-list, .industry-list) details::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow-y: clip;
+  }
+  :is(.faq-list, .industry-list) details[open]::details-content {
+    grid-template-rows: 1fr;
+  }
+  :is(.faq-list, .industry-list) .accordion-panel {
+    min-block-size: 0;
+    display: flow-root;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.faq-list, .industry-list) details::details-content {
+      transition:
+        grid-template-rows 300ms ease,
+        content-visibility 300ms allow-discrete;
+    }
   }
 }

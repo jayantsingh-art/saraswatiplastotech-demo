@@ -190,13 +190,10 @@
     <section class="projects-section" id="projects" aria-labelledby="projects-title">
       <div class="wrap chapter">
         <div class="section-header">
-          <div>
-            <p class="kicker">Our projects</p>
-            <h2 id="projects-title">Material. Light. Space.</h2>
-          </div>
-          <p class="projects-note">A look at what’s possible.<br>Illustrative projects for this preview.</p>
+          <h2 id="projects-title">Our Projects</h2>
+          <a class="textlink" href="#project-gallery" aria-label="View all projects">View all <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="projects-grid">
+        <div class="projects-grid" id="project-gallery">
           <article class="project-card"><a href="#enquiry" aria-label="Discuss a project like The courtyard canopy">
               <div class="project-image"><img src="assets/canopy.png"
                   alt="Illustrative blue translucent canopy on a steel frame" loading="lazy"><span class="project-arrow"
@@ -398,51 +395,67 @@
           <div class="industry-list">
             <details name="industry">
               <summary>Building &amp; construction</summary>
-              <p>Rooflights, atriums and covered walkways.</p>
-              <div class="related"><a href="#enquiry" data-enquiry-product="multiwall">Multiwall sheets ↗</a><a
-                  href="#enquiry" data-enquiry-product="solid">Solid sheets ↗</a><a href="#enquiry"
-                  data-enquiry-product="standing-seam">Standing seam panels ↗</a></div>
+              <div class="accordion-panel">
+                <p>Rooflights, atriums and covered walkways.</p>
+                <div class="related"><a href="#enquiry" data-enquiry-product="multiwall">Multiwall sheets ↗</a><a
+                    href="#enquiry" data-enquiry-product="solid">Solid sheets ↗</a><a href="#enquiry"
+                    data-enquiry-product="standing-seam">Standing seam panels ↗</a></div>
+              </div>
             </details>
             <details name="industry" open>
               <summary>Agriculture</summary>
-              <p>Greenhouse glazing and solar dryers.</p>
-              <div class="related"><a href="#enquiry" data-enquiry-product="multiwall">Multiwall sheets ↗</a><a
-                  href="#enquiry" data-enquiry-product="corrugated">Corrugated sheets ↗</a></div>
+              <div class="accordion-panel">
+                <p>Greenhouse glazing and solar dryers.</p>
+                <div class="related"><a href="#enquiry" data-enquiry-product="multiwall">Multiwall sheets ↗</a><a
+                    href="#enquiry" data-enquiry-product="corrugated">Corrugated sheets ↗</a></div>
+              </div>
             </details>
             <details name="industry">
               <summary>LED &amp; signage</summary>
-              <p>Illuminated lettering and formed signs.</p>
-              <div class="related"><a href="#enquiry" data-enquiry-product="petg">PETG sheets ↗</a><a href="#enquiry"
-                  data-enquiry-product="solid">Solid sheets ↗</a></div>
+              <div class="accordion-panel">
+                <p>Illuminated lettering and formed signs.</p>
+                <div class="related"><a href="#enquiry" data-enquiry-product="petg">PETG sheets ↗</a><a href="#enquiry"
+                    data-enquiry-product="solid">Solid sheets ↗</a></div>
+              </div>
             </details>
             <details name="industry">
               <summary>Mass transportation</summary>
-              <p>Station canopies and interior panels.</p>
-              <div class="related"><a href="#enquiry" data-enquiry-product="standing-seam">Standing seam panels ↗</a><a
-                  href="#enquiry" data-enquiry-product="specialty">Specialty products ↗</a></div>
+              <div class="accordion-panel">
+                <p>Station canopies and interior panels.</p>
+                <div class="related"><a href="#enquiry" data-enquiry-product="standing-seam">Standing seam panels ↗</a><a
+                    href="#enquiry" data-enquiry-product="specialty">Specialty products ↗</a></div>
+              </div>
             </details>
             <details name="industry">
               <summary>OEM components</summary>
-              <p>Machine guards and formed housings.</p>
-              <div class="related"><a href="#enquiry" data-enquiry-product="solid">Solid sheets ↗</a><a href="#enquiry"
-                  data-enquiry-product="specialty">Specialty products ↗</a></div>
+              <div class="accordion-panel">
+                <p>Machine guards and formed housings.</p>
+                <div class="related"><a href="#enquiry" data-enquiry-product="solid">Solid sheets ↗</a><a href="#enquiry"
+                    data-enquiry-product="specialty">Specialty products ↗</a></div>
+              </div>
             </details>
             <details name="industry">
               <summary>Health care</summary>
-              <p>Partitions and equipment covers.</p>
-              <div class="related"><a href="#enquiry" data-enquiry-product="solid">Solid sheets ↗</a><a href="#enquiry"
-                  data-enquiry-product="specialty">Specialty products ↗</a></div>
+              <div class="accordion-panel">
+                <p>Partitions and equipment covers.</p>
+                <div class="related"><a href="#enquiry" data-enquiry-product="solid">Solid sheets ↗</a><a href="#enquiry"
+                    data-enquiry-product="specialty">Specialty products ↗</a></div>
+              </div>
             </details>
             <details name="industry">
               <summary>Personnel &amp; security</summary>
-              <p>Transparent screens and viewing panels.</p>
-              <div class="related"><a href="#enquiry" data-enquiry-product="solid">Solid sheets ↗</a><a href="#enquiry"
-                  data-enquiry-product="specialty">Specialty products ↗</a></div>
+              <div class="accordion-panel">
+                <p>Transparent screens and viewing panels.</p>
+                <div class="related"><a href="#enquiry" data-enquiry-product="solid">Solid sheets ↗</a><a href="#enquiry"
+                    data-enquiry-product="specialty">Specialty products ↗</a></div>
+              </div>
             </details>
             <details name="industry">
               <summary>Defence</summary>
-              <p>Custom glazing requirements for technical review.</p>
-              <div class="related"><a href="#enquiry" data-enquiry-product="specialty">Specialty products ↗</a></div>
+              <div class="accordion-panel">
+                <p>Custom glazing requirements for technical review.</p>
+                <div class="related"><a href="#enquiry" data-enquiry-product="specialty">Specialty products ↗</a></div>
+              </div>
             </details>
           </div>
         </div>
@@ -533,29 +546,39 @@
         <div class="faq-list">
           <details name="homepage-faq" open>
             <summary><span class="faq-question">How do I choose the right sheet?</span></summary>
-            <p>Start with the application. Multiwall sheets are used for insulated roofing and glazing, solid sheets for
-              clear glazing, and corrugated sheets for daylight strips. <a href="#products">Compare the six product
-                families</a> to narrow your choice.</p>
+            <div class="accordion-panel">
+              <p>Start with the application. Multiwall sheets are used for insulated roofing and glazing, solid sheets for
+                clear glazing, and corrugated sheets for daylight strips. <a href="#products">Compare the six product
+                  families</a> to narrow your choice.</p>
+            </div>
           </details>
           <details name="homepage-faq">
             <summary><span class="faq-question">Where can I find product specifications?</span></summary>
-            <p>Browse the <a href="#pitch-downloads" data-dialog="pitch-downloads">technical downloads</a>. Match the
-              data sheet to the product, wall structure and thickness you are considering.</p>
+            <div class="accordion-panel">
+              <p>Browse the <a href="#pitch-downloads" data-dialog="pitch-downloads">technical downloads</a>. Match the
+                data sheet to the product, wall structure and thickness you are considering.</p>
+            </div>
           </details>
           <details name="homepage-faq">
             <summary><span class="faq-question">Where can I buy Saraswati Plastotech sheets?</span></summary>
-            <p>Use the <a href="#dealers">dealer search</a> to look up your city or state. Contact your local supplier
-              to confirm stock, colours and sheet sizes.</p>
+            <div class="accordion-panel">
+              <p>Use the <a href="#dealers">dealer search</a> to look up your city or state. Contact your local supplier
+                to confirm stock, colours and sheet sizes.</p>
+            </div>
           </details>
           <details name="homepage-faq">
             <summary><span class="faq-question">Can I discuss a custom fabrication requirement?</span></summary>
-            <p>The team handles thermoforming and fabrication. <a href="#enquiry">Share your requirements</a> with the
-              application, dimensions and any drawings you can provide when you send your enquiry.</p>
+            <div class="accordion-panel">
+              <p>The team handles thermoforming and fabrication. <a href="#enquiry">Share your requirements</a> with the
+                application, dimensions and any drawings you can provide when you send your enquiry.</p>
+            </div>
           </details>
           <details name="homepage-faq">
             <summary><span class="faq-question">What should I include in a quote request?</span></summary>
-            <p>Share your city, intended use, sheet size and estimated quantity. Include any preferred colour, profile
-              or thickness, or select “Help me choose” in the <a href="#enquiry">enquiry form</a>.</p>
+            <div class="accordion-panel">
+              <p>Share your city, intended use, sheet size and estimated quantity. Include any preferred colour, profile
+                or thickness, or select “Help me choose” in the <a href="#enquiry">enquiry form</a>.</p>
+            </div>
           </details>
         </div>
       </div>
