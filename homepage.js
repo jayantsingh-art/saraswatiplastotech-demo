@@ -1,5 +1,10 @@
 const menuButton = document.querySelector('.menu-button')
 const navigation = document.querySelector('#home-nav')
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+function scrollPageTo(top) {
+  window.scrollTo({ top, behavior: reducedMotion.matches ? 'instant' : 'smooth' })
+}
 
 const backToTop = document.querySelector('.back-to-top')
 
@@ -9,15 +14,53 @@ function updateBackToTop() {
 
 window.addEventListener('scroll', updateBackToTop, { passive: true })
 backToTop.addEventListener('click', () => {
+  if (location.hash) {
+    const topUrl = new URL(location.href)
+    topUrl.hash = ''
+    history.pushState(null, '', topUrl)
+  }
   document.querySelector('.mast .brand').focus({ preventScroll: true })
-  window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
-  updateBackToTop()
+  scrollPageTo(0)
 })
 updateBackToTop()
 
 const clientsBand = document.querySelector('.clients-band')
 const logoWindow = document.querySelector('.client-window')
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+const homeHeader = document.querySelector('.home-header')
+const headerTopZone = 16
+const headerHideDistance = 12
+const headerRevealDistance = 6
+let scrollBoundary = Math.max(0, window.scrollY)
+let scrollFrame = 0
+
+function updateHeader() {
+  scrollFrame = 0
+  const bottom = document.documentElement.scrollHeight - window.innerHeight
+  const current = Math.max(0, Math.min(window.scrollY, bottom))
+  const scrolled = current > headerTopZone
+  homeHeader.classList.toggle('is-scrolled', scrolled)
+
+  if (!scrolled || navigation.classList.contains('open') || homeHeader.querySelector(':focus-visible')) {
+    homeHeader.classList.remove('is-hidden')
+    scrollBoundary = current
+    return
+  }
+
+  // Measure from the furthest point reached so small wheel and touch movements add up.
+  const hidden = homeHeader.classList.contains('is-hidden')
+  scrollBoundary = hidden ? Math.max(scrollBoundary, current) : Math.min(scrollBoundary, current)
+  const travel = current - scrollBoundary
+  if (hidden ? travel <= -headerRevealDistance : travel >= headerHideDistance) {
+    homeHeader.classList.toggle('is-hidden', !hidden)
+    scrollBoundary = current
+  }
+}
+
+window.addEventListener('scroll', () => {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateHeader)
+}, { passive: true })
+updateHeader()
 
 function updateClientSlider() {
   const animate = !reducedMotion.matches
@@ -41,6 +84,21 @@ function setMenu(open) {
 menuButton.addEventListener('click', () => setMenu(!navigation.classList.contains('open')))
 document.addEventListener('click', event => {
   if (!menuButton.contains(event.target)) setMenu(false)
+
+  if (event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  const link = event.target.closest('a[href^="#"]')
+  if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return
+  const target = document.getElementById(link.hash.slice(1))
+  if (!target) return
+
+  event.preventDefault()
+  if (link.hash !== location.hash) history.pushState(null, '', link.hash)
+  if (!target.hasAttribute('tabindex')) target.tabIndex = -1
+  target.focus({ preventScroll: true })
+
+  const clearance = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+  scrollPageTo(window.scrollY + target.getBoundingClientRect().top - clearance)
 })
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && navigation.classList.contains('open')) {
@@ -88,6 +146,12 @@ const heroScene = hero.querySelector('.hero-scene')
 const heroMobile = window.matchMedia('(max-width: 800px)')
 let heroSelected = 0
 let heroRequest = 0
+let heroTransition = null
+let heroAnimations = []
+
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) heroAnimations.forEach(animation => animation.finish())
+})
 
 function setHeroOrientation() {
   heroTablist.setAttribute('aria-orientation', heroMobile.matches ? 'horizontal' : 'vertical')
@@ -95,7 +159,7 @@ function setHeroOrientation() {
 
 async function selectHero(index) {
   const request = ++heroRequest
-  if (index === heroSelected) return
+  if (index === heroSelected && !heroTransition) return
 
   const image = heroPhotos[index]
   image.loading = 'eager'
@@ -106,12 +170,17 @@ async function selectHero(index) {
   } catch {
     // Keep the product information and action available on a failed image load.
   }
-  if (request !== heroRequest) return
+  if (heroTransition) await heroTransition
+  if (request !== heroRequest || index === heroSelected) return
 
-  if (imageReady && image.hidden) {
-    image.hidden = false
-    image.getBoundingClientRect()
-  }
+  // Finish the current move before starting the latest request.
+  heroTransition = switchHero(index, imageReady)
+  await heroTransition
+  heroTransition = null
+}
+
+function showHero(index, imageReady) {
+  const transferFocus = heroPanels[heroSelected].contains(document.activeElement)
   heroSelected = index
   heroTabs.forEach((tab, position) => {
     const selected = position === index
@@ -123,6 +192,56 @@ async function selectHero(index) {
   const [first, second] = heroPanels[index].dataset.heading.split('|')
   heroHeading.replaceChildren(first, document.createElement('br'), second)
   heroScene.textContent = heroPanels[index].dataset.scene
+  if (transferFocus) heroPanels[index].querySelector('.hero-action').focus({ preventScroll: true })
+}
+
+async function switchHero(index, imageReady) {
+  const previous = heroSelected
+  const incoming = heroPhotos[index]
+  const outgoing = heroPhotos[previous]
+  if (imageReady) incoming.hidden = false
+
+  if (!imageReady || outgoing.hidden || reducedMotion.matches || typeof incoming.animate !== 'function') {
+    showHero(index, imageReady)
+    outgoing.hidden = true
+    return
+  }
+
+  const direction = index > previous ? 1 : -1
+  incoming.classList.add('is-entering')
+  outgoing.classList.add('is-leaving')
+  const slideTiming = { duration: 650, easing: 'cubic-bezier(.5, .06, .21, 1)', fill: 'both' }
+  const photoMotion = [
+    incoming.animate([
+      { transform: `translateY(${direction * 100}%)` }, { transform: 'translateY(0)' }
+    ], slideTiming),
+    outgoing.animate([
+      { transform: 'translateY(0)' }, { transform: `translateY(${-direction * 18}%)` }
+    ], slideTiming)
+  ]
+
+  const copyOut = [heroHeading, heroPanels[previous], heroScene].map(element => element.animate([
+    { opacity: 1, transform: 'translateY(0)' },
+    { opacity: 0, transform: `translateY(${-direction * 8}px)` }
+  ], { duration: 180, easing: 'ease-in', fill: 'forwards' }))
+
+  heroAnimations = [...photoMotion, ...copyOut]
+  await Promise.all(copyOut.map(animation => animation.finished))
+  showHero(index, imageReady)
+  copyOut.forEach(animation => animation.cancel())
+
+  const copyIn = reducedMotion.matches ? [] : [heroHeading, heroPanels[index], heroScene].map(element => element.animate([
+    { opacity: 0, transform: `translateY(${direction * 12}px)` },
+    { opacity: 1, transform: 'translateY(0)' }
+  ], { duration: 380, easing: 'cubic-bezier(.22, 1, .36, 1)' }))
+
+  heroAnimations = [...photoMotion, ...copyIn]
+  await Promise.all(heroAnimations.map(animation => animation.finished))
+  outgoing.hidden = true
+  outgoing.classList.remove('is-leaving')
+  incoming.classList.remove('is-entering')
+  heroAnimations.forEach(animation => animation.cancel())
+  heroAnimations = []
 }
 
 heroTabs.forEach((tab, index) => {
@@ -157,7 +276,6 @@ for (const link of hero.querySelectorAll('[data-hero-family]')) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     const family = document.getElementById('select-' + link.dataset.heroFamily)
     selectFamily(family)
-    family.focus({ preventScroll: true })
   })
 }
 

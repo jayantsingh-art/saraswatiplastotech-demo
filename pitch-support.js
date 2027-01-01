@@ -1,19 +1,18 @@
 for (const link of document.querySelectorAll('[data-enquiry-product]')) {
-  link.addEventListener('click', () => {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     const product = document.querySelector('#project-enquiry select[name="Product"]')
     product.value = link.dataset.enquiryProduct
     product.dispatchEvent(new Event('input', { bubbles: true }))
-    document.querySelector('#enquiry').scrollIntoView()
-    product.focus({ preventScroll: true })
   })
 }
 
 for (const link of document.querySelectorAll('[data-show-dealers]')) {
-  link.addEventListener('click', () => {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     document.querySelector('#dealer-query').value = ''
     document.querySelector('#dealer-state').value = ''
     document.querySelector('#dealer-query').dispatchEvent(new Event('input', { bubbles: true }))
-    document.querySelector('#dealer-query').focus({ preventScroll: true })
   })
 }
 
