@@ -77,6 +77,94 @@ families.forEach((family, index) => {
   })
 })
 
+const hero = document.querySelector('.product-hero')
+const heroPicker = hero.querySelector('.hero-picker')
+const heroTablist = hero.querySelector('.hero-choices')
+const heroTabs = Array.from(heroTablist.querySelectorAll('.hero-choice'))
+const heroPhotos = Array.from(hero.querySelectorAll('.hero-photo'))
+const heroPanels = heroTabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')))
+const heroHeading = hero.querySelector('h1')
+const heroScene = hero.querySelector('.hero-scene')
+const heroMobile = window.matchMedia('(max-width: 800px)')
+let heroSelected = 0
+let heroRequest = 0
+
+function setHeroOrientation() {
+  heroTablist.setAttribute('aria-orientation', heroMobile.matches ? 'horizontal' : 'vertical')
+}
+
+async function selectHero(index) {
+  const request = ++heroRequest
+  if (index === heroSelected) return
+
+  const image = heroPhotos[index]
+  image.loading = 'eager'
+  let imageReady = false
+  try {
+    await image.decode()
+    imageReady = true
+  } catch {
+    // Keep the product information and action available on a failed image load.
+  }
+  if (request !== heroRequest) return
+
+  if (imageReady && image.hidden) {
+    image.hidden = false
+    image.getBoundingClientRect()
+  }
+  heroSelected = index
+  heroTabs.forEach((tab, position) => {
+    const selected = position === index
+    tab.setAttribute('aria-selected', String(selected))
+    if (!heroTablist.contains(document.activeElement)) tab.tabIndex = selected ? 0 : -1
+    heroPanels[position].hidden = !selected
+    heroPhotos[position].classList.toggle('is-current', selected && imageReady)
+  })
+  const [first, second] = heroPanels[index].dataset.heading.split('|')
+  heroHeading.replaceChildren(first, document.createElement('br'), second)
+  heroScene.textContent = heroPanels[index].dataset.scene
+}
+
+heroTabs.forEach((tab, index) => {
+  tab.addEventListener('focus', () => {
+    heroTabs.forEach(item => { item.tabIndex = item === tab ? 0 : -1 })
+  })
+  tab.addEventListener('click', () => selectHero(index))
+  tab.addEventListener('keydown', event => {
+    const row = heroMobile.matches ? 2 : 1
+    const count = heroTabs.length
+    const target = {
+      ArrowUp: (index - row + count) % count,
+      ArrowDown: (index + row) % count,
+      ArrowLeft: (index - 1 + count) % count,
+      ArrowRight: (index + 1) % count,
+      Home: 0,
+      End: count - 1
+    }[event.key]
+    if (target === undefined) return
+    event.preventDefault()
+    heroTabs[target].focus()
+  })
+})
+
+heroTablist.addEventListener('focusout', event => {
+  if (heroTablist.contains(event.relatedTarget)) return
+  heroTabs.forEach((tab, index) => { tab.tabIndex = index === heroSelected ? 0 : -1 })
+})
+
+for (const link of hero.querySelectorAll('[data-hero-family]')) {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const family = document.getElementById('select-' + link.dataset.heroFamily)
+    selectFamily(family)
+    family.focus({ preventScroll: true })
+  })
+}
+
+heroMobile.addEventListener('change', setHeroOrientation)
+setHeroOrientation()
+heroPicker.hidden = false
+
 const dealerQuery = document.querySelector('#dealer-query')
 const dealerState = document.querySelector('#dealer-state')
 const dealerStatus = document.querySelector('#dealer-status')
